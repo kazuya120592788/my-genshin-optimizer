@@ -333,7 +333,7 @@ export default function PageJunkArtifacts() {
                 <Typography variant="subtitle1" gutterBottom>
                   考慮するキャラの型
                 </Typography>
-                <Box display="flex" gap={1} flexWrap="wrap">
+                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                   {junkProfiles.map(({ id, label, keys }) => {
                     const selected = config.profileIds.includes(id)
                     return (
@@ -353,7 +353,7 @@ export default function PageJunkArtifacts() {
                     )
                   })}
                 </Box>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   各カードの Roll Value
                   は、その聖遺物が一番向いている型で表示します。選んだ型のすべてで不要と判定された聖遺物だけを候補にします。どれか1つの型で使い道があれば候補に入りません。
                 </Typography>
@@ -364,7 +364,7 @@ export default function PageJunkArtifacts() {
                 <Typography variant="subtitle1" gutterBottom>
                   有効サブステータス
                 </Typography>
-                <Box display="flex" gap={1} flexWrap="wrap" mb={1}>
+                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 1 }}>
                   {junkProfiles.map(({ id, label, keys }) => (
                     <Chip
                       key={id}
@@ -385,7 +385,7 @@ export default function PageJunkArtifacts() {
                   onChange={(usefulSubstats) => setConfig({ usefulSubstats })}
                 />
                 {!config.usefulSubstats.length && (
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     未選択のときはすべてのサブステータスを有効とみなします。
                   </Typography>
                 )}
@@ -416,7 +416,7 @@ export default function PageJunkArtifacts() {
                   />
                   <Typography
                     variant="caption"
-                    color="text.secondary"
+                    sx={{ color: 'text.secondary' }}
                     component="div"
                   >
                     例: 攻撃会心型の防御%
@@ -435,7 +435,7 @@ export default function PageJunkArtifacts() {
                     }
                     label={`伸びしろ不足: +20 まで強化しても Max. Roll Value が ${percent(config.minMaxEfficiency)} 未満`}
                   />
-                  <Box px={2} maxWidth={480}>
+                  <Box sx={{ px: 2, maxWidth: 480 }}>
                     <Slider
                       size="small"
                       disabled={!config.checkLowPotential}
@@ -451,7 +451,7 @@ export default function PageJunkArtifacts() {
                       }
                     />
                   </Box>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     聖遺物カードの「Max. Roll
                     Value」と同じ値で、有効サブステだけを数えます（星5の最大値1回分
                     =
@@ -470,7 +470,7 @@ export default function PageJunkArtifacts() {
                     }
                     label={`当たりにくい: 強化途中の星5で、+20 にしても Roll Value が ${percent(config.goodEfficiency)} 以上になる確率が ${percent(config.minGoodChance)} 未満`}
                   />
-                  <Box px={2} maxWidth={480}>
+                  <Box sx={{ px: 2, maxWidth: 480 }}>
                     <Slider
                       size="small"
                       disabled={!config.checkLowChance}
@@ -486,7 +486,7 @@ export default function PageJunkArtifacts() {
                       }
                     />
                   </Box>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     ゲームと同じ確率（強化のたびに4つのサブステから1つが伸びる・4段階の伸び幅が等確率）で計算します。強化に素材を使う前のふるい分けに使えます。
                   </Typography>
                 </Box>
@@ -502,7 +502,7 @@ export default function PageJunkArtifacts() {
                     }
                     label={`上位互換あり: 同じセット・部位・メインの上位互換が ${config.dominatedCount} 個以上ある`}
                   />
-                  <Box px={2} maxWidth={480}>
+                  <Box sx={{ px: 2, maxWidth: 480 }}>
                     <Slider
                       size="small"
                       disabled={!config.checkDominated}
@@ -517,7 +517,7 @@ export default function PageJunkArtifacts() {
                       }
                     />
                   </Box>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     レア度・レベルが同じか上で、有効サブステの値がすべて同じか上回っている聖遺物を上位互換とみなします。カードの「上位互換あり」を押すと見比べられます。
                   </Typography>
                 </Box>
@@ -535,7 +535,7 @@ export default function PageJunkArtifacts() {
                   />
                   <Typography
                     variant="caption"
-                    color="text.secondary"
+                    sx={{ color: 'text.secondary' }}
                     component="div"
                   >
                     ただし、メインが合っていて Max. Roll Value が当たりの目安（
@@ -547,7 +547,7 @@ export default function PageJunkArtifacts() {
                   <Typography>
                     当たりの目安: Roll Value {percent(config.goodEfficiency)}
                   </Typography>
-                  <Box px={2} maxWidth={480}>
+                  <Box sx={{ px: 2, maxWidth: 480 }}>
                     <Slider
                       size="small"
                       value={config.goodEfficiency}
@@ -586,7 +586,7 @@ export default function PageJunkArtifacts() {
 
             <Box>
               <Typography variant="subtitle1">対象外にする聖遺物</Typography>
-              <Box display="flex" flexWrap="wrap">
+              <Box sx={{ display: 'flex', flexWrap: 'wrap' }}>
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -649,13 +649,9 @@ export default function PageJunkArtifacts() {
       <CardThemed>
         <CardContent>
           <Box
-            display="flex"
-            gap={1}
-            flexWrap="wrap"
-            alignItems="center"
-            justifyContent="space-between"
+            sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}
           >
-            <Box display="flex" gap={1} alignItems="center">
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <FilterListIcon />
               <Typography variant="h6">絞り込み</Typography>
               {activeFilterCount > 0 && (
@@ -666,7 +662,7 @@ export default function PageJunkArtifacts() {
                 />
               )}
             </Box>
-            <Box display="flex" gap={1}>
+            <Box sx={{ display: 'flex', gap: 1 }}>
               <Button
                 size="small"
                 color="error"
@@ -685,13 +681,13 @@ export default function PageJunkArtifacts() {
               </Button>
             </Box>
           </Box>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             不要候補を、セット・部位・メインステータス・レア度・レベルなどで絞り込めます。聖遺物一覧の絞り込みと同じ条件です（各ボタンの数字は「表示中の不要候補
             / 全聖遺物」です）。Roll Value
             の絞り込みで数えるサブステータスは聖遺物一覧と共通の設定です。
           </Typography>
           {filterOpen && (
-            <Box mt={1}>
+            <Box sx={{ mt: 1 }}>
               <Suspense
                 fallback={
                   <Skeleton variant="rectangular" width="100%" height={300} />
@@ -711,13 +707,9 @@ export default function PageJunkArtifacts() {
       <CardThemed>
         <CardContent>
           <Box
-            display="flex"
-            gap={1}
-            flexWrap="wrap"
-            alignItems="center"
-            justifyContent="space-between"
+            sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}
           >
-            <Box display="flex" gap={1} flexWrap="wrap" alignItems="center">
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
               <Typography>
                 不要候補 <strong>{shownResults.length}</strong> 個
                 {shownResults.length !== results.length &&
@@ -761,7 +753,7 @@ export default function PageJunkArtifacts() {
               表示中をすべて削除
             </Button>
           </Box>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             理由のチップを押すと、その理由に当てはまるものだけに絞り込めます。伸びしろが小さい順に並んでいます。
           </Typography>
         </CardContent>
@@ -781,7 +773,7 @@ export default function PageJunkArtifacts() {
 
       <Grid container spacing={1} columns={{ xs: 1, sm: 2, md: 3, lg: 4 }}>
         {shownResults.slice(0, limit).map((result) => (
-          <Grid item xs={1} key={result.id}>
+          <Grid size={1} key={result.id}>
             <JunkItem
               result={result}
               keys={profiles[result.bestProfileIndex]?.keys ?? []}
@@ -824,7 +816,7 @@ function CharacterProfiles({
           excluded.filter((k) => insights.some((i) => i.key === k)).length}{' '}
         人）
       </Typography>
-      <Box display="flex" gap={1} flexWrap="wrap">
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
         {insights.map(({ key, profile, fromOptConfig }) => {
           const selected = !excluded.includes(key)
           return (
@@ -851,7 +843,7 @@ function CharacterProfiles({
           )
         })}
       </Box>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         装備中の時計・杯・冠のメインステータス（最適化画面でメインステータスを絞り込んでいればその設定）から、キャラごとに有効サブステと使えるメインステータスを推定します。どのキャラにも使い道がない聖遺物だけを候補にします。チップを押すと、そのキャラを判定から外せます。
       </Typography>
     </Box>
@@ -900,12 +892,7 @@ function JunkItem({
       }}
     >
       <Box
-        display="flex"
-        gap={0.5}
-        flexWrap="wrap"
-        alignItems="center"
-        px={0.5}
-        pt={0.5}
+        sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', alignItems: 'center', px: 0.5, pt: 0.5 }}
       >
         {reasons.map((reason) => (
           <Chip
@@ -924,19 +911,19 @@ function JunkItem({
         ))}
       </Box>
       {bestProfileLabel && maxEfficiency > 0 && (
-        <Typography variant="caption" color="text.secondary" px={0.5}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', px: 0.5 }}>
           向いている型: {bestProfileLabel}（Max. Roll Value{' '}
           {percent(maxEfficiency)}）
         </Typography>
       )}
       {outlook && (
-        <Typography variant="caption" color="text.secondary" px={0.5}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', px: 0.5 }}>
           +20 にしたとき: Roll Value 期待値 {percent(outlook.expected)}・
           {percent(goodEfficiency)} 以上になる確率{' '}
           {percent(outlook.chanceAtLeast(goodEfficiency))}
         </Typography>
       )}
-      <Box flexGrow={1}>
+      <Box sx={{ flexGrow: 1 }}>
         <ArtifactCard
           artifactId={id}
           effFilter={effFilter}
@@ -978,12 +965,12 @@ function DominatedModal({
         {result && (
           <CardContent>
             <Grid container spacing={1} columns={{ xs: 1, sm: 2, md: 3 }}>
-              <Grid item xs={1}>
+              <Grid size={1}>
                 <Typography gutterBottom>不要候補</Typography>
                 <ArtifactCard artifactId={result.id} effFilter={effFilter} />
               </Grid>
               {result.dominatedBy.map((otherId, i) => (
-                <Grid item xs={1} key={otherId}>
+                <Grid size={1} key={otherId}>
                   <Typography gutterBottom>上位互換 {i + 1}</Typography>
                   <ArtifactCard artifactId={otherId} effFilter={effFilter} />
                 </Grid>
