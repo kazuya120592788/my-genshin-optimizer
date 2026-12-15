@@ -40,17 +40,19 @@ import { PercentBadge } from '../../PercentBadge'
 import { ArtifactStatWithUnit } from '../ArtifactStatKeyDisplay'
 import type { RollColorKey } from '../util'
 
-function getCorrectSubstats(
+function isSubstatUnactivated(
   artifact: ICachedArtifact | undefined,
-  isUnactivatedSubstat: boolean,
   substatIndex: number
 ) {
-  if (
-    artifact?.unactivatedSubstats &&
-    substatIndex === 3 &&
-    isUnactivatedSubstat
-  ) {
-    return artifact.unactivatedSubstats[0]
+  return !!artifact?.unactivatedSubstats?.length && substatIndex === 3
+}
+
+function getCorrectSubstats(
+  artifact: ICachedArtifact | undefined,
+  substatIndex: number
+) {
+  if (isSubstatUnactivated(artifact, substatIndex)) {
+    return artifact!.unactivatedSubstats![0]
   } else {
     return artifact?.substats[substatIndex]
   }
@@ -62,7 +64,6 @@ export function SubstatInput({
   setSubstat,
   setInitialSubstatValue,
   onChange,
-  isUnactivatedSubstat,
 }: {
   index: number
   artifact: ICachedArtifact | undefined
@@ -73,7 +74,6 @@ export function SubstatInput({
   ) => void
   setInitialSubstatValue: (index: number, value: number | undefined) => void
   onChange: (index: number, substat: ISubstat, isChecked: boolean) => void
-  isUnactivatedSubstat: boolean
 }) {
   const { t } = useTranslation('artifact')
   const { mainStatKey = '', rarity = 5, level = 0 } = artifact ?? {}
@@ -83,7 +83,8 @@ export function SubstatInput({
     rolls = [],
     efficiency = 0,
     initialValue,
-  } = getCorrectSubstats(artifact, isUnactivatedSubstat, index) ?? {}
+  } = getCorrectSubstats(artifact, index) ?? {}
+  const isUnactivatedSubstat = isSubstatUnactivated(artifact, index)
 
   const accurateValue = rolls.reduce((a, b) => a + b, 0)
   const unit = getUnitStr(key),
@@ -247,8 +248,10 @@ export function SubstatInput({
             }
             disabled={!key || (isUnactivatedSubstat && index === 3)}
             error={!!error}
-            inputProps={{
-              sx: { textAlign: 'right' },
+            slotProps={{
+              htmlInput: {
+                sx: { textAlign: 'right' },
+              },
             }}
           />
           {!!rollData.length && (
@@ -282,7 +285,11 @@ export function SubstatInput({
           })}
         </ButtonGroup>
       </Box>
-      <Box px={2}>
+      <Box
+        sx={{
+          px: 2,
+        }}
+      >
         <SliderWrapper
           value={value}
           marks={marks}
@@ -305,7 +312,7 @@ export function SubstatInput({
           <SqBadge color="error">{t('ui:error')}</SqBadge>
         ) : (
           <Grid container>
-            <Grid item>
+            <Grid>
               <SqBadge
                 color={
                   rollNum === 0
@@ -318,7 +325,7 @@ export function SubstatInput({
                   : t('editor.substat.noRoll')}
               </SqBadge>
             </Grid>
-            <Grid item>
+            <Grid>
               {!!rolls.length &&
                 sortedSubstatRolls(rolls, initialValue !== undefined).map(
                   (val, i) => (
@@ -329,7 +336,7 @@ export function SubstatInput({
                         rollOffset + rollData.indexOf(val),
                         1,
                         6
-                      )}.main`}
+                      )}`}
                       sx={{ ml: 1 }}
                     >
                       {artDisplayValue(val, unit)}
@@ -337,7 +344,11 @@ export function SubstatInput({
                   )
                 )}
             </Grid>
-            <Grid item flexGrow={1}>
+            <Grid
+              sx={{
+                flexGrow: 1,
+              }}
+            >
               {index === 3 ? (
                 <FormControlLabel
                   label={t('editor.unactivated')}
@@ -361,7 +372,12 @@ export function SubstatInput({
                 ''
               )}
             </Grid>
-            <Grid item xs="auto" flexShrink={1}>
+            <Grid
+              size="auto"
+              sx={{
+                flexShrink: 1,
+              }}
+            >
               <Typography>
                 <Trans
                   t={t}

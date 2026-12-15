@@ -234,18 +234,18 @@ function StatTile({
   to?: string
 }) {
   const body = (
-    <Box textAlign="center" py={1}>
+    <Box sx={{ textAlign: 'center', py: 1 }}>
       <Typography variant="h5">{value.toLocaleString()}</Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>
     </Box>
   )
   return (
-    <Grid item xs={1}>
+    <Grid size={1}>
       <CardThemed bgt="light" sx={{ height: '100%' }}>
         {to ? (
-          <Link component={RouterLink} to={to} underline="none" color="inherit">
+          <Link component={RouterLink} to={to} underline="none" sx={{ color: 'inherit' }}>
             {body}
           </Link>
         ) : (
@@ -337,9 +337,9 @@ function NextActions({
       <CardContent>
         <Stack spacing={1}>
           {!gapsDone && (
-            <Box display="flex" gap={1} alignItems="center">
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
               <CircularProgress size={16} />
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 最適化結果との差を計算しています…
               </Typography>
             </Box>
@@ -347,14 +347,16 @@ function NextActions({
           {actions.map(({ key, body, to }) => (
             <Box
               key={key}
-              display="flex"
-              gap={1}
-              alignItems="center"
-              justifyContent="space-between"
+              sx={{ display: 'flex', gap: 1, alignItems: 'center', justifyContent: 'space-between' }}
             >
               <Typography component="div">{body}</Typography>
               {to && (
-                <Button component={RouterLink} to={to} size="small">
+                <Button
+                  component={RouterLink}
+                  nativeButton={false}
+                  to={to}
+                  size="small"
+                >
                   開く
                 </Button>
               )}
@@ -362,20 +364,22 @@ function NextActions({
           ))}
           <Box>
             <Box
-              display="flex"
-              gap={1}
-              alignItems="center"
-              justifyContent="space-between"
+              sx={{ display: 'flex', gap: 1, alignItems: 'center', justifyContent: 'space-between' }}
             >
               <Typography>おすすめの周回先</Typography>
-              <Button component={RouterLink} to="/farming" size="small">
+              <Button
+                component={RouterLink}
+                nativeButton={false}
+                to="/farming"
+                size="small"
+              >
                 くわしく
               </Button>
             </Box>
             {!domains ? (
               <CircularProgress size={16} />
             ) : (
-              <Box display="flex" gap={1} flexWrap="wrap">
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                 {domains.slice(0, 3).map(({ domain, gainPerRun }, i) => (
                   <Chip
                     key={domain.id}
@@ -386,10 +390,7 @@ function NextActions({
                     }}
                     label={
                       <Box
-                        display="flex"
-                        gap={0.5}
-                        alignItems="center"
-                        flexWrap="wrap"
+                        sx={{ display: 'flex', gap: 0.5, alignItems: 'center', flexWrap: 'wrap' }}
                       >
                         {i + 1}.
                         {domain.sets.map((s) => (
@@ -410,7 +411,7 @@ function NextActions({
             )}
           </Box>
           {gapsDone && !actions.length && (
-            <Typography color="text.secondary">
+            <Typography sx={{ color: 'text.secondary' }}>
               いまのところ、すぐにやることはありません。
             </Typography>
           )}
@@ -431,7 +432,7 @@ function CharacterTable({
   if (!rows.length)
     return (
       <CardContent>
-        <Typography color="text.secondary">
+        <Typography sx={{ color: 'text.secondary' }}>
           聖遺物を装備しているキャラがいません。
         </Typography>
       </CardContent>
@@ -460,9 +461,8 @@ function CharacterTable({
                   <Link
                     component={RouterLink}
                     to={`/characters/${insight.key}`}
-                    color="inherit"
                     underline="hover"
-                    sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
+                    sx={{ color: 'inherit', display: 'flex', alignItems: 'center', gap: 0.5 }}
                   >
                     <CharIconSide characterKey={insight.key} />
                     <CharacterName characterKey={insight.key} gender={gender} />
@@ -477,9 +477,7 @@ function CharacterTable({
                   {sets.map(([setKey, count]) => (
                     <Box
                       key={setKey}
-                      display="flex"
-                      gap={0.5}
-                      alignItems="center"
+                      sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}
                     >
                       <ImgIcon src={artifactDefIcon(setKey)} />
                       <Typography variant="body2">
@@ -488,7 +486,7 @@ function CharacterTable({
                     </Box>
                   ))}
                   {row.emptySlots.length > 0 && (
-                    <Typography variant="body2" color="warning.main">
+                    <Typography variant="body2" sx={{ color: 'warning.main' }}>
                       空き {row.emptySlots.length}
                     </Typography>
                   )}
@@ -518,7 +516,10 @@ function CharacterTable({
                       component={RouterLink}
                       to={`/teams/${gap.teamId}/${gap.charKey}/optimize`}
                       underline="hover"
-                      color={gap.status === 'ok' ? 'primary' : 'warning.main'}
+                      sx={{
+                        color:
+                          gap.status === 'ok' ? 'primary.main' : 'warning.main',
+                      }}
                       title={
                         gap.status === 'missing'
                           ? '最適化結果の聖遺物が削除されています。最適化をやり直してください'
@@ -534,7 +535,7 @@ function CharacterTable({
                           : `+${(gapRatio(gap) * 100).toFixed(1)}%`}
                     </Link>
                   ) : gapsDone ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       —
                     </Typography>
                   ) : (
@@ -546,8 +547,8 @@ function CharacterTable({
           })}
         </TableBody>
       </Table>
-      <Box px={2} py={1}>
-        <Typography variant="caption" color="text.secondary">
+      <Box sx={{ px: 2, py: 1 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           Roll Value は装備中の聖遺物の有効サブステの合計（強化途中の星5は +20
           にしたときの期待値、メインが型に合わない部位は
           0）です。最適化結果との差は、チーム画面で最適化した結果の1位の装備にしたとき、最適化ターゲットの値が今よりどれだけ上がるかです（最適化していないキャラは「—」）。

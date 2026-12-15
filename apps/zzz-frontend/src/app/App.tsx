@@ -19,6 +19,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import '../styles.scss'
 import Footer from './Footer'
 import Header from './Header'
+
 const PageDiscs = lazy(
   () =>
     import('@genshin-optimizer/zzz/page-discs') as unknown as Promise<{
@@ -74,18 +75,22 @@ function Content() {
   const { ref } = useRefSize(true)
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      minHeight="100vh"
-      position="relative"
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+        position: 'relative',
+      }}
     >
       <Header anchor="back-to-top-anchor" />
       {/* Main content */}
       <Box
-        display="flex"
         ref={ref}
-        justifyContent="center"
-        alignItems="flex-start"
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'flex-start',
+        }}
       >
         {/* Content */}
         <Container maxWidth="xl" sx={{ px: { xs: 0.5, sm: 1 } }}>
@@ -110,7 +115,11 @@ function Content() {
       </Box>
 
       {/* make sure footer is always at bottom */}
-      <Box flexGrow={1} />
+      <Box
+        sx={{
+          flexGrow: 1,
+        }}
+      />
 
       <Footer />
     </Box>

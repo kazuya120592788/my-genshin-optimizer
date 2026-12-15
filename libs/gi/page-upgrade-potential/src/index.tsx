@@ -271,7 +271,7 @@ export default function PageUpgradePotential() {
               <Typography variant="subtitle1">
                 提案する伸びの下限: Roll Value +{pct(settings.minGain)} 以上
               </Typography>
-              <Box px={2} maxWidth={480}>
+              <Box sx={{ px: 2, maxWidth: 480 }}>
                 <Slider
                   size="small"
                   value={settings.minGain}
@@ -284,7 +284,7 @@ export default function PageUpgradePotential() {
                   onChange={(_, v) => setSettings({ minGain: v as number })}
                 />
               </Box>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 Roll Value
                 は聖遺物カードと同じで、キャラの型の有効サブステだけを数えます（星5の最大値1回分
                 =
@@ -293,7 +293,7 @@ export default function PageUpgradePotential() {
             </Box>
             <Box>
               <Typography variant="subtitle1">候補にする聖遺物</Typography>
-              <Box display="flex" flexWrap="wrap">
+              <Box sx={{ display: 'flex', flexWrap: 'wrap' }}>
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -328,13 +328,13 @@ export default function PageUpgradePotential() {
                   label="未装備の部位の伸びも伸びしろに数える"
                 />
               </Box>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 部位とメインステータスが同じで、レア度が同じか上の聖遺物だけを比べます。未装備の部位には、部位が同じ星5の聖遺物を提案します。
               </Typography>
             </Box>
             <Box>
               <Typography variant="subtitle1">表示するキャラ</Typography>
-              <Box display="flex" flexWrap="wrap">
+              <Box sx={{ display: 'flex', flexWrap: 'wrap' }}>
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -378,7 +378,7 @@ export default function PageUpgradePotential() {
 
       <Grid container spacing={1} columns={{ xs: 1, lg: 2 }}>
         {analyses.slice(0, limit).map(({ analysis, target }, i) => (
-          <Grid item xs={1} key={analysis.characterKey}>
+          <Grid size={1} key={analysis.characterKey}>
             <CharacterItem
               rank={i + 1}
               analysis={analysis}
@@ -441,14 +441,10 @@ function CharacterItem({
       <CardContent>
         <Stack spacing={1}>
           <Box
-            display="flex"
-            gap={1}
-            flexWrap="wrap"
-            alignItems="center"
-            justifyContent="space-between"
+            sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}
           >
-            <Box display="flex" gap={1} alignItems="center">
-              <Typography color="text.secondary">{rank}.</Typography>
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+              <Typography sx={{ color: 'text.secondary' }}>{rank}.</Typography>
               <Typography
                 component={RouterLink}
                 to={`/characters/${characterKey}`}
@@ -476,7 +472,7 @@ function CharacterItem({
               ))}
             </Select>
           </Box>
-          <Box display="flex" gap={1} flexWrap="wrap" alignItems="center">
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
             <Chip
               size="small"
               color={analysis.totalGain >= 1 ? 'success' : 'default'}
@@ -494,7 +490,7 @@ function CharacterItem({
                 label={`未装備 ${analysis.emptySlots} 部位`}
               />
             )}
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               有効: {profile.keys.map((k) => substatShortNames[k]).join('・')}
             </Typography>
           </Box>
@@ -524,7 +520,7 @@ function SlotRow({
 }) {
   const { equipped, swap, train, levelUpGain } = slot
   return (
-    <Box display="flex" gap={1} alignItems="center" flexWrap="wrap">
+    <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
       <SlotIcon slotKey={slot.slotKey} iconProps={{ fontSize: 'small' }} />
       <Typography variant="body2" sx={{ minWidth: 120 }}>
         {equipped ? (
@@ -533,14 +529,14 @@ function SlotRow({
             <Typography
               component="span"
               variant="caption"
-              color="text.secondary"
+              sx={{ color: 'text.secondary' }}
             >
               {' '}
               / 最大 {pct(equipped.max)}
             </Typography>
           </>
         ) : (
-          <Typography component="span" variant="body2" color="warning.main">
+          <Typography component="span" variant="body2" sx={{ color: 'warning.main' }}>
             未装備
           </Typography>
         )}
@@ -609,7 +605,7 @@ function SuggestionModal({
             <Alert severity="info">
               聖遺物が変わったため、この候補はなくなりました。
             </Alert>
-            <Box display="flex" justifyContent="flex-end" mt={1}>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}>
               <Button color="secondary" onClick={onClose}>
                 閉じる
               </Button>
@@ -644,7 +640,7 @@ function SuggestionModal({
         <Divider />
         <CardContent>
           <Grid container spacing={1} columns={{ xs: 1, sm: 2 }}>
-            <Grid item xs={1}>
+            <Grid size={1}>
               <Typography gutterBottom>装備中</Typography>
               {slot.equipped ? (
                 <Box>
@@ -658,7 +654,7 @@ function SuggestionModal({
                 <Alert severity="warning">未装備</Alert>
               )}
             </Grid>
-            <Grid item xs={1}>
+            <Grid size={1}>
               <Typography gutterBottom>候補</Typography>
               <Box>
                 <ArtifactCard
@@ -674,7 +670,7 @@ function SuggestionModal({
               </Box>
             </Grid>
           </Grid>
-          <Box display="flex" gap={1} justifyContent="flex-end" mt={1}>
+          <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end', mt: 1 }}>
             <Button color="secondary" onClick={onClose}>
               閉じる
             </Button>

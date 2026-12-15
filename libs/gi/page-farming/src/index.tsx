@@ -79,7 +79,7 @@ export default function PageFarming() {
               excluded={excluded}
               setExcluded={setExcluded}
             />
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               見積もりのしかた: 秘境1回（樹脂20）で星5聖遺物が平均{' '}
               {fiveStarDropsPerRun}{' '}
               個、2つのセットが半分ずつ出るものとして、ゲームと同じ確率で部位・メインステータス・サブステータスを決めた
@@ -99,7 +99,7 @@ export default function PageFarming() {
         </Alert>
       )}
       {!!insights.length && !results && (
-        <Box display="flex" justifyContent="center" p={2}>
+        <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
           <CircularProgress />
         </Box>
       )}
@@ -136,7 +136,7 @@ function CharacterFilter({
       <Typography variant="subtitle1" gutterBottom>
         聖遺物を厳選するキャラ
       </Typography>
-      <Box display="flex" gap={1} flexWrap="wrap">
+      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
         {insights.map(({ key, profile }) => {
           const selected = !excluded.includes(key)
           return (
@@ -162,7 +162,7 @@ function CharacterFilter({
           )
         })}
       </Box>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         型は装備中の時計・杯・冠のメインステータス（最適化画面でメインステータスを絞り込んでいればその設定）から推定しています。もう厳選しないキャラはチップを押して外してください。
       </Typography>
     </Box>
@@ -185,41 +185,41 @@ function DomainCard({
     <CardThemed>
       <CardContent>
         <Stack spacing={1}>
-          <Box display="flex" gap={2} alignItems="center" flexWrap="wrap">
-            <Typography variant="h6" color="text.secondary">
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Typography variant="h6" sx={{ color: 'text.secondary' }}>
               {rank}
             </Typography>
-            <Box flexGrow={1}>
+            <Box sx={{ flexGrow: 1 }}>
               {sets.map(({ setKey, gainPerDrop }) => (
-                <Box key={setKey} display="flex" gap={1} alignItems="center">
+                <Box key={setKey} sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                   <ImgIcon src={artifactDefIcon(setKey)} size={2} />
                   <Typography>
                     <ArtifactSetName setKey={setKey} />
                   </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     1つ出たら +{(gainPerDrop * 100).toFixed(0)}%
                   </Typography>
                 </Box>
               ))}
               {domain.sets.length === 1 && (
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   同じ秘境のもう一方のセットは未登録のため、このセットの分だけで見積もっています。
                 </Typography>
               )}
             </Box>
-            <Box textAlign="right">
+            <Box sx={{ textAlign: 'right' }}>
               <Typography variant="h6">
                 +{(gainPerRun * 100).toFixed(1)}%
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 1回あたりの Roll Value
               </Typography>
             </Box>
           </Box>
           <LinearProgress variant="determinate" value={ratio * 100} />
           {!!beneficiaries.length && (
-            <Box display="flex" gap={1} flexWrap="wrap" alignItems="center">
-              <Typography variant="body2" color="text.secondary">
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 伸びるキャラ:
               </Typography>
               {beneficiaries

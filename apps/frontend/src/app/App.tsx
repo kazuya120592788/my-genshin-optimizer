@@ -180,21 +180,27 @@ function Content() {
   const { ref } = useRefSize(true)
   return (
     <Box
-      display="flex"
-      flexDirection="column"
-      minHeight="100vh"
-      position="relative"
-      sx={(theme) => ({
-        background: `radial-gradient(ellipse at top, ${theme.palette.neutral700.main} 0%, ${theme.palette.neutral800.main} 100%)`,
-      })}
+      sx={[
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          minHeight: '100vh',
+          position: 'relative',
+        },
+        (theme) => ({
+          background: `radial-gradient(ellipse at top, ${theme.palette.neutral700.main} 0%, ${theme.palette.neutral800.main} 100%)`,
+        }),
+      ]}
     >
       <Header anchor="back-to-top-anchor" />
       {/* Main content */}
       <Box
-        display="flex"
         ref={ref}
-        justifyContent="center"
-        alignItems="flex-start"
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'flex-start',
+        }}
       >
         {/* Content */}
         <Container
@@ -237,7 +243,11 @@ function Content() {
       </Box>
 
       {/* make sure footer is always at bottom */}
-      <Box flexGrow={1} />
+      <Box
+        sx={{
+          flexGrow: 1,
+        }}
+      />
       <Snow />
       <Footer />
     </Box>
